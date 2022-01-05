@@ -108,7 +108,7 @@ The database is backed up daily.
 
 ## Image storage
 
-Chaos Archives uses the Amazon S3 API for image hosting and can work with any S3-compatible object storage. The URL template used for images is `/<user_id>/<hash>/<original_filename>`, and the hashing algorithm is SHA3-224, chosen as a compromise between robustness and URL length.
+Chaos Archives uses the Amazon S3 API for image hosting and can work with any S3-compatible object storage. The URL template used for images is `/<character_id>/<hash>/<original_filename>`, and the hashing algorithm is SHA3-224, chosen as a compromise between robustness and URL length.
 
 All image uploads are first converted to either JPEG or PNG on the client side, then the server sanitizes the uploaded files to remove metadata and any irrelevant data appended to the image.
 
