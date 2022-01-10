@@ -1,6 +1,6 @@
 Chaos Archives is a single-page application (SPA), and as far as SPAs go, it's a pretty standard one. The browser loads the website code as needed (code splitting courtesy of webpack) and accesses server data entirely via a RESTish API.
 
-Server-side rendering is not currently supported, but possible to add in the future. It's not on my priority list because the only benefit would be getting page previews on Discord. Google seems to index the SPA version of Chaos Archives just fine.
+Limited server-side rendering via Rendora is used for Discord previews only [(see below)](#ssr).
 
 ## Frontend
 
@@ -73,6 +73,12 @@ Configuration defaults are specified in `server/config/default.yml`. To override
 The production deployment is hosted on [Linode](https://linode.com/), using nginx for static files and as the reverse proxy, and the `chaosarchives` and `steward` Node applications, as well as their MariaDB and Redis dependencies, are deployed using docker-compose.
 
 The reverse proxy needs to be configured to point every unknown URL to `index.html`, so that links like https://chaosarchives.org/stories work properly via client-side routing.
+
+### SSR
+
+Server-side rendering is enabled so Discord can display proper titles and image previews for Chaos Archives pages. When Nginx detects the Discord bot, it proxies the request to [Rendora](https://github.com/rendora/rendora), which renders the page in headless Chrome and returns the generated HTML. Image pages additionally have dynamic `<meta>` tags set in their Vue components so that Discord can display the image preview.
+
+Under this model, regular users visiting the site pay no performance penalty and view the SPA as usual.
 
 ### The Discord bot (steward)
 
