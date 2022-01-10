@@ -76,7 +76,7 @@ The reverse proxy needs to be configured to point every unknown URL to `index.ht
 
 ### SSR
 
-Server-side rendering is enabled so Discord can display proper titles and image previews for Chaos Archives pages. When Nginx detects the Discord bot, it proxies the request to [Rendora](https://github.com/rendora/rendora), which renders the page in headless Chrome and returns the generated HTML. Image pages additionally have dynamic `<meta>` tags set in their Vue components so that Discord can display the image preview.
+Server-side rendering is enabled for Discord only, so it can display proper titles and image previews for Chaos Archives pages. When Nginx detects the Discord bot, it proxies the request to [Rendora](https://github.com/rendora/rendora), which renders the page in headless Chrome and returns the generated HTML. Image pages additionally have dynamic `<meta>` tags set in their Vue components so that Discord can display the image preview.
 
 Under this model, regular users visiting the site pay no performance penalty and view the SPA as usual.
 
