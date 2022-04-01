@@ -103,4 +103,6 @@ Response statuses:
 - 401 — Attempted to edit Chaos Archives character profile with no access token
 - 403 — Attempted to edit Chaos Archives character profile the user has no access to
 
+If the character is on Chaos Archives, the data is saved in the CA database. Otherwise it is cached for 30 minutes.
+
 **Security concerns:** Anyone can send a profile for an unverified (non-CA) character, by design. If we want the plugin to be usable without the need to register on a website and verify the character via Lodestone, we'll probably have to live with this.
