@@ -65,7 +65,7 @@ Response statuses:
 ### API GET
 
 ```
-GET /api/rpp/[server name]/[character name]
+GET /api/rpp/profiles/[server name]/[character name]
 ```
 
 Query parameters:
@@ -84,7 +84,7 @@ Response statuses:
 ### API PUT
 
 ```
-PUT /api/rpp/[server name]/[character name]
+PUT /api/rpp/profiles/[server name]/[character name]
 ```
 
 Query headers:
