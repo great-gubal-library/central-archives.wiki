@@ -87,7 +87,7 @@ Response statuses:
 PUT /api/rpp/profiles/[server name]/[character name]
 ```
 
-Query headers:
+Request headers:
 
 - `Authorization`: **required** `Bearer` token for Chaos Archives characters. Ignored otherwise.
 
