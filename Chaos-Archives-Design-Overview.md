@@ -108,7 +108,7 @@ The original database design is [here](https://dbdiagram.io/d/612bbe51825b5b0146
 
 The deployment uses MariaDB, which was Alrek's preference, but there's nothing DBMS-specific in the code.
 
-To save development time at this rapid development stage, automatic schema sync is enabled in production. In the future, if we're going to make destructive changes, we will need to disable it and do proper migrations.
+Automatic schema sync is enabled in development only. Migrations in production are performed manually.
 
 The database is backed up daily.
 
