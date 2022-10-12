@@ -38,8 +38,6 @@ Later, we'll want to save the last selected character in user settings, so it ca
 
 The backend is written in Node.js, using [NestJS](https://nestjs.com/) and [TypeORM](https://typeorm.io/#/).
 
-The database schema is code-first; entity definitions in `server/libs/entity/src` are its canonical definition.
-
 ### Authentication
 
 Currently, the only supported authentication scheme is email + password. In the future, I'm planning to add the ability to sign up with Discord, but leave email + password for people (like me) who don't like authenticating exclusively via third-party services.
@@ -105,6 +103,8 @@ Fetching news and events from Crescent Moon Publishing (including news by the Da
 ## Database
 
 The original database design is [here](https://dbdiagram.io/d/612bbe51825b5b0146e9af6e). There are some deviations from it, but overall it's followed pretty closely.
+
+The database schema is code-first; entity definitions in `server/libs/entity/src` are its canonical definition.
 
 The deployment uses MariaDB, which was Alrek's preference, but there's nothing DBMS-specific in the code.
 
