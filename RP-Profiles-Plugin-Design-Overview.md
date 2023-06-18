@@ -98,7 +98,7 @@ Response body:
 Response statuses:
 
 - 200 — OK
-- 404 — Character not found (not on Chaos Archives, and didn't send profile to the server for 30 minutes)
+- 404 — Character not found on Chaos Archives
 
 ### API PUT
 
