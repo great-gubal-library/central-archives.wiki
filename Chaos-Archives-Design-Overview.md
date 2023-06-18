@@ -80,7 +80,7 @@ Under this model, regular users visiting the site pay no performance penalty and
 
 ### The Discord bot (steward)
 
-The Discord bot is implemented in the `steward` Nest app, separate from the main `chaosarchives` app. It uses [discord-nestjs](https://www.npmjs.com/package/discord-nestjs) and [discord.js](https://discord.js.org/#/).
+The Discord bot is implemented in the `steward` Nest app, separate from the main `chaosarchives` app. It uses [@discord-nestjs/common](https://www.npmjs.com/package/@discord-nestjs/common) and [discord.js](https://discord.js.org/#/).
 
 Currently, the only functionality supported by the Discord bot is posting event announcements at scheduled times on the `#rp-event-announcements` channel.
 
