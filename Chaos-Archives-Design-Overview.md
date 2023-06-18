@@ -120,4 +120,9 @@ All image uploads are first converted to either JPEG or PNG on the client side, 
 
 The production bucket, `files.chaosarchives.org`, is hosted on Linode with the "250 GB for $5/month" plan. Users are limited to a maximum of 1 MB per image and 200 MB *per user* (not per character), which should be generous enough that most people won't have to worry about it in practice.
 
-There is no development bucket. You can set up a local one, such as [Minio](https://hub.docker.com/r/minio/minio/).
+### Development mode
+
+Development mode is preconfigured to use a local deployment of [Minio](https://hub.docker.com/r/minio/minio/) for image upload functionality. Minio is an S3 compatible implementation of an object storage server. To use it in development mode:
+* Start Minio locally by executing `docker compose up -d minio` from the `server` directory.
+* Open the Minio administration console at `http://localhost:9001` (username and password are `minioadmin`).
+* Edit access policy for the pre-created `chaosarchives` bucket. On the *Anonymous* tab, click *Add Access Rule* and grant *readonly* access to prefix `/`. This is necessary for the uploaded images to display in the browser instead of returning an Access Denied error.
