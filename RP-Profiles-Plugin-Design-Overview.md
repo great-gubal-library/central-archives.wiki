@@ -11,7 +11,7 @@ RP Profiles is a Dalamud plugin that implements a subset of TRP's functionality.
 - OOC info
 - Pronouns
 
-Like TRP, the basic information will be in a tooltip window, and the advanced information will be visible in a dialog opened via a button.
+Like TRP, the basic information is in a tooltip window, and the advanced information is visible in a dialog opened via a button.
 
 - When the user clicks a character with the RP flag, we display profile information if cached, otherwise query the server for it via API GET (see below).
 - Profile details for Chaos Archives characters are pulled from CA even if they don't use the plugin.
@@ -108,7 +108,7 @@ PUT /api/rpp/profiles/[server name]/[character name]
 
 Request headers:
 
-- `Authorization`: **required** `Bearer` token obtained via `/login`.
+- `Authorization: `Bearer <accessToken>`, where the **required** access token is obtained via `/login`.
 
 Request body:
 
