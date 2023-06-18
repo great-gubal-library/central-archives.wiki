@@ -108,7 +108,7 @@ PUT /api/rpp/profiles/[server name]/[character name]
 
 Request headers:
 
-- `Authorization: `Bearer &lt;accessToken&gt;`, where the **required** access token is obtained via `/login`.
+- `Authorization: Bearer &lt;accessToken&gt;`, where the **required** access token is obtained via `/login`.
 
 Request body:
 
