@@ -86,6 +86,12 @@ Functionality supported by the Discord bot:
 * posting event announcements at scheduled times
 * posting noticeboard items when created
 
+### API stability
+
+The Chaos Archives *internal* API (`/api/internal`) is an implementation detail of the website. It is undocumented and not guaranteed to be stable. Endpoints can appear, disappear, and backward-incompatibly change at any time.
+
+*External* APIs are documented and guaranteed to be stable. Currently, the only external API is [the RPP API](RP-Profiles-Plugin-Design-Overview).
+
 ## Third-party services
 
 ### Lodestone
