@@ -120,7 +120,7 @@ Chaos Archives uses the Amazon S3 API for image hosting and can work with any S3
 
 All image uploads are first converted to either JPEG or PNG on the client side, then the server sanitizes the uploaded files to remove metadata and any irrelevant data appended to the image.
 
-The production bucket, `files.chaosarchives.org`, is hosted on Linode with the "250 GB for $5/month" plan. Users are limited to a maximum of 1 MB per image and 200 MB *per user* (not per character), which should be generous enough that most people won't have to worry about it in practice.
+The production bucket, `files.chaosarchives.org`, is hosted on Linode with the "250 GB for $5/month" plan. Users are limited to a maximum of 4 MB per image and 500 MB *per user* (not per character), which should be generous enough that most people won't have to worry about it in practice.
 
 ### Development mode
 
