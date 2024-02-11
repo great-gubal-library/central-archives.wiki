@@ -64,7 +64,8 @@ Request body (JSON):
 ```json
 {
     "email": "<Chaos Archives user email>",
-    "password": "<Chaos Archives user password>"
+    "password": "<Chaos Archives user password>",
+    "otp": "<one-time password if 2FA is enabled, otherwise can be omitted>"
 }
 ```
 
@@ -79,7 +80,8 @@ Response body (JSON):
 Response statuses:
 
 - 200 — OK
-- 400 — Invalid email or password
+- 400 — One-time password required
+- 401 — Invalid email or password
 
 ### API GET
 
