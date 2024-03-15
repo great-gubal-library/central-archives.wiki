@@ -39,7 +39,7 @@ Then it submits the form to `https://crystalarchives.org/api/internal/hssp`.
 The server validates the parameters and returns an HTML page with effectively the following JavaScript code:
 
 ```js
-window.localStorage.set('accessToken', '<Quasar mangled access token>');
-window.localStorage.set('currentCharacterId', '<Quasar mangled character ID for Bob Beta>');
+window.localStorage.setItem('accessToken', '<Quasar mangled access token>');
+window.localStorage.setItem('currentCharacterId', '<Quasar mangled character ID for Bob Beta>');
 window.location.replace('/');
 ```
