@@ -1,4 +1,72 @@
-This page explains *implementation details*. It is not contractual.
+This page explains *implementation details*. It is not contractual. The internal API is *internal* and perpetually unstable. Endpoints can appear, disappear, and change their request and response formats without warning.
+
+
+## Access tokens
+
+Access tokens are JWTs with the following field values:
+
+* `sub`: the user ID
+* `exp`: in 30 days (for unscoped tokens) or in 365 days (for `rpp` scope tokens)
+* `scope`: scope, if present; currently the only scope is `rpp`
+
+The websites use *unscoped* access tokens, which have unrestricted access to all APIs, internal and external (though the websites only use the internal API). The RPP API issues tokens with the `rpp` scope, which only have access to the RPP API itself.
+
+API endpoints that require authorization MUST be called with the `Authorization: Bearer <access token>` HTTP header.
+
+The websites keep access tokens in local storage for their domain.
+
+
+## Authentication
+
+There are currently two authentication endpoints:
+
+* Internal API (unscoped): POST `/api/internal/user/login`
+* RPP API (scoped): POST `/api/rpp/login`
+
+They accept a JSON request with the user email, password, and optional OTP (required if 2FA is enabled for the user, ignored otherwise). They return a newly issued access token.
+
+
+## Token renewal
+
+On initial page load, the websites call GET `/api/internal/user/session`, which returns the user ID, role, and list of characters. It also MAY return a new access token, in which case the website SHOULD use it from that point on instead of the previous access token. When that happens, it means that the previous access token is halfway to expiry.
+
+The RPP plugin calls GET `/api/rpp/extend-login` at startup. That call MAY return a new access token, in which the plugin SHOULD use it from that point on instead of the previous access token.
+
+
+## Roles
+
+There are five roles:
+
+* `unverified`: All users are created with this role and are promoted to `user` once they verify their email and first character.
+* `user`: Normal user permissions.
+* `trusted`: Allows editing the wiki. Assigned manually.
+* `moderator` and `admin`: Currently not used for anything and are treated the same as `trusted`, but will see use in the future once the moderation UI is added.
+
+
+In addition, there are separate news roles, which can only be changed manually:
+
+* `none`: Guest writer.
+* `author`: Regular news writer.
+* `editor`: Allows editing other people's news submissions, and allows publishing issues.
+
+
+## Region Awareness
+
+Most API calls work regardless of domain. For example, EU content can be edited via API calls to `crystalarchives.org`, and NA content via API calls to `chaosarchives.org`, since no security boundary is crossed. Access tokens work across all domains and regions.
+
+However, API calls that return lists (characters, venues, events, search results, etc.) are *region-aware* and only return content from the region corresponding to the domain used for the request (which the server sees as the `Host` HTTP header). For example:
+
+* GET `https://chaosarchives.org/api/internal/venues` returns EU venues.
+* GET `https://crystalarchives.org/api/internal/venues` returns NA venues.
+* GET `https://centralarchives.org/api/internal/venues` returns all venues (from EU, NA, and other regions).
+* GET `https://chaosarchives.org/api/internal/venues/Balmung/My Awesome Tavern` succeeds, even though the request is made via the EU domain for a venue located on a NA server.
+
+This extends to RSS feeds as well:
+
+* GET `https://chaosarchives.org/api/feed/stories.rss` returns recent EU stories.
+* GET `https://crystalarchives.org/api/feed/stories.rss` returns recent NA stories.
+* GET `https://centralarchives.org/api/feed/stories.rss` returns all recent stories from all regions.
+
 
 ## Cross-domain token sharing via HSSP
 
