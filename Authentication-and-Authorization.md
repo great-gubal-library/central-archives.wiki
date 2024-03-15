@@ -67,6 +67,8 @@ This extends to RSS feeds as well:
 * GET `https://crystalarchives.org/api/feed/stories.rss` returns recent NA stories.
 * GET `https://centralarchives.org/api/feed/stories.rss` returns all recent stories from all regions.
 
+The RPP API has no region-aware endpoints and has exactly the same semantics regardless of which domain it's accessed from.
+
 
 ## Cross-domain token sharing via HSSP
 
