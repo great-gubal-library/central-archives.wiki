@@ -89,7 +89,7 @@ The browser thus navigates to that address with a POST request.
 The server:
 
 * authorizes the user via the provided `accessToken`, as if via an `Authorization: Bearer` header
-* validates that the `Origin` header is one of the allowed values: `chaosarchives.org`, `crystalarchives.org`, `centralarchives.org`, or `theharborwatch.org`
+* validates that the `Origin` header is `https://<domain>`, where `<domain>` is one of the allowed values: `chaosarchives.org`, `crystalarchives.org`, `centralarchives.org`, or `theharborwatch.org`
 * validates that `redirectPath` matches the regular expression `/^\/[A-Za-z0-9'?=/-]*$/`
 * if `currentCharacterId` is set, validates that the user owns that character
 * returns a generated HTML page that sets the access token and character ID via JavaScript, then redirects to `redirectPath` via GET
