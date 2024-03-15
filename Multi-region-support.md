@@ -6,9 +6,9 @@ Expand the Chaos Archives infrastructure from just the Europe region to handling
 
 The Chaos Archives website, `chaosarchives.org`, is intentionally locked to the Europe region and disallows character registrations from other regions, even though nothing in the architecture forbids this. This was done for the benefit of the Chaos RPC community, as seeing character registrations from Balmung and other NA servers on what was originally a Chaos-specific community would be confusing and unwelcome to European users.
 
-However, there have been requests to open [REDACTED] to other regions. The first step will be setting up a region-global Roleplay Profiles website (referred to in this proposal as `rpp.tld`) whose functionality will be limited to registering and editing character profiles.
+However, there have been requests to open the RPP plugin to other regions. The first step will be setting up a region-global Roleplay Profiles website (referred to in this proposal as `rpp.tld`) whose functionality will be limited to registering and editing character profiles.
 
-There are also plans in the [REDACTED] community to make a region-global character authentication API with the working name XIVAuth. Opening access to other regions would allow us to implement this API on top of the existing Chaos Archives infrastructure, reducing community fragmentation.
+There are also plans in the plugin community to make a region-global character authentication API with the working name XIVAuth. Opening access to other regions would allow us to implement this API on top of the existing Chaos Archives infrastructure, reducing community fragmentation.
 
 # Description
 
@@ -27,9 +27,9 @@ There are also plans in the [REDACTED] community to make a region-global charact
 * Change the signup UI to detect if the user has already signed up via a different website, and offer to log in with existing credentials.
 * Set up `rpp.tld`, a limited, region-global clone of the `chaosarchives.org` frontend with functionality limited to account management and character profiles.
 
-### [REDACTED]
+### Plugin
 
-* [REDACTED]
+* Region awareness
 
 ## Phase 2: Crystal Archives
 
@@ -42,9 +42,9 @@ There are also plans in the [REDACTED] community to make a region-global charact
 
 * Set up `crystalarchives.tld`, a clone of the Chaos Archives frontend configured to service the NA region rather than EU. Could Acrona help with the graphics?
 
-### [REDACTED]
+### Plugin
 
-* [REDACTED]
+* Crystal Archives links for NA characters
 
 # Non-Goals
 
