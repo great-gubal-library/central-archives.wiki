@@ -96,9 +96,7 @@ The Chaos Archives *internal* API (`/api/internal`) is an implementation detail 
 
 ### Lodestone
 
-When creating an account or adding a character, the client uses [XIVAPI](https://xivapi.com/) to search characters on Lodestone. When the request is sent to the server, it, too, uses XIVAPI to validate the character's existence and query character information from Lodestone. The "Refresh character from Lodestone" button also uses XIVAPI on the server side.
-
-However, for the purposes of verifying character ownership, XIVAPI is not responsive enough, since it caches character information. To update verification status in real time, the verification page polls the server until both email and character are verified, and the server queries Lodestone directly, parsing the HTML page. Since the verification page is used rarely, only when signing up or adding a character, this shouldn't pose a problem.
+Chaos Archives uses the [Nodestone](https://github.com/xivapi/nodestone) library to parse Lodestone directly for purposes like character search, refreshing character and FC data, and character verification.
 
 ### Carrd
 
