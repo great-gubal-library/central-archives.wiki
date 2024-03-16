@@ -15,6 +15,10 @@ API endpoints that require authorization MUST be called with the `Authorization:
 
 The websites keep access tokens in local storage for their domain.
 
+### Local storage? Why not cookies?
+
+`HttpOnly` cookies better protect against XSS attacks, but local storage and `Authorization: Bearer` better protect against XSRF attacks. For CA, XSS protection is achieved with the CSP header, allowing only external-and-same-origin scripts, as well as by sanitizing all user-input HTML on both the client and server side. Storing tokens in local storage allows manipulating them programmatically and selectively passing them only to endpoints that need them. It also makes the backend architecture more uniform, as both the internal and external APIs are protected with `Authorization: Bearer` tokens.
+
 
 ## Authentication
 
