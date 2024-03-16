@@ -114,6 +114,8 @@ window.localStorage.setItem('currentCharacterId', '<Quasar mangled character ID 
 window.location.replace('/');
 ```
 
+HSSP is an *internal* protocol that's restricted to four website domains, all of which have the `/api/internal` URL prefix mapped to the exact same backend. Third-party apps and websites will use OAuth to sign in with Central Archives.
+
 
 ## Why implement your own authentication? Why not require the users to log in via Discord, or outsource to Auth0?
 
