@@ -113,3 +113,12 @@ window.localStorage.setItem('accessToken', '<Quasar mangled access token>');
 window.localStorage.setItem('currentCharacterId', '<Quasar mangled character ID for Bob Beta>');
 window.location.replace('/');
 ```
+
+
+## Why implement your own authentication? Why not require the users to log in via Discord, or outsource to Auth0?
+
+The short version is vendor lock-in.
+
+The long version is that corporate service providers have a long history of disappearing, suddenly changing APIs or protocols, losing customer data, or changing the terms of use to something unacceptable. I prefer to be in control of all code *and* data the application stores.
+
+This way, the entire project is deployable on any generic Linux VPS, with only Lodestone as its (unavoidable) external dependency for authoritative character information and verification.
