@@ -117,6 +117,17 @@ window.location.replace('/');
 HSSP is an *internal* protocol that's restricted to four website domains, all of which have the `/api/internal` URL prefix mapped to the exact same backend. Third-party apps and websites will use OAuth to sign in with Central Archives.
 
 
+## SSO with Central Archives
+
+When the user presses the login button on Chaos Archives, Crystal Archives or The Harborwatch, the site redirects them to the login form on Central Archives:
+
+`https://centralarchives.org/login/?host=referer.tld&redirect=/referer/path`
+
+If the user is logged in on Central Archives, the browser is immediately redirected back to the referer via HSSP, thus sharing the access token from Central Archives.
+
+Otherwise, Central Archives presents the login form. After a successful Ajax login response, the Central Archives client sets its own access token, then redirects back to the referer via HSSP. Only known referer domains (`chaosarchives.org`, `crystalarchives.org`, and `theharborwatch.org`) are allowed with this scheme.
+
+
 ## Why implement your own authentication? Why not require the users to log in via Discord, or outsource to Auth0?
 
 The short version is vendor lock-in.
