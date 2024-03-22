@@ -219,8 +219,8 @@ Response: `200 OK`
   "world": "Midgardsormr",
   "datacenter": "Aether",
   "region": "na",
-  "avatar": "https://img2.finalfantasyxiv.com/f/...",
-  "portrait": "https://img2.finalfantasyxiv.com/f/...",
+  "avatarUrl": "https://img2.finalfantasyxiv.com/f/...",
+  "portraitUrl": "https://img2.finalfantasyxiv.com/f/...",
   "createdAt": "2023-06-18T06:21:39.574Z",
   "verifiedAt": "2023-06-18T06:26:09.287Z",
   "updatedAt": "2023-06-18T06:26:09.293Z"
