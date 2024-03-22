@@ -25,7 +25,7 @@ PKCE is required for all flows.
 * `characters:all.read`: read access to *all* characters on the user account
 * `user.read`: read access to basic user information
 * `user:email.read`: read access to user email
-* `rpp`: write access to roleplay profiles by character name + server
+* `rpp`: write access to roleplay profiles by character name + world
 * `refresh`: refresh token
 
 The consent screen allows the user to grant only some requested scopes. App permissions are stored server-side, and the user is free to revoke any of them at any point, so an access token with the right scopes is not by itself a guarantee that the request will succeed, as the app's access to the scope may have been revoked by the user since the token was issued.
