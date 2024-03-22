@@ -212,6 +212,8 @@ Response: `200 OK`
 
 For unverified characters, the value of `verifiedAt` is `null`.
 
+The `persistentKey` field is used to uniquely identify a character bound to a certain user. It is calculated through `HMAC(userId + lodestoneId, backend_secret)` and is guaranteed to remain consistent for any specific user. When using character-only authentication flows (rather than just verification), it is recommended to identify through persistent_key to avoid leaking account information in the event that a character is moved to a different XIVAuth user.
+
 
 ### Retrieve character by Lodestone ID
 
