@@ -188,6 +188,13 @@ Both access tokens and refresh tokens are JWTs. This is a *non-contractual imple
 **TODO:** Should the OAuth tokens be revocable? Currently, browser access tokens and RPP access tokens, both obtained via password authentication, have no server state and cannot be revoked except via the "Log out on all devices" button, which revokes *all* access tokens issued before now.
 
 
+## API authentication
+
+After obtaining an access token, pass it in an `Authorization: Bearer` HTTP header to API requests requiring authentication:
+
+`Authorization: Bearer access_token`
+
+
 ## Identity API
 
 There is no public API for character verification and deletion, as it's intended to be the sole responsibility of the Archives themselves via their web UI. If needed, the app can direct the user to the character verification web page: `https://centralarchives.org/verify?lodestoneId=<lodestone_id>`
