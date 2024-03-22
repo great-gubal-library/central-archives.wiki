@@ -36,6 +36,7 @@ When configuring an app, the app owner must select one of these types:
 * Server-side app
 ** A client secret is generated
 ** Redirect URI must be `https://<domain>/<path>`; the domain must exist, and the web server must be set up, at the time the app is configured
+* 
 ** Intended for websites and server-side apps.
 * `http://localhost/path`; no port must be specified at configuration time, any localhost port is accepted at request time
 ** Intended for 
@@ -56,7 +57,7 @@ When configuring an app, the app owner must select one of these types:
 * If the authorization request is granted for at least one scope, the OAuth server redirects to `redirect_uri` with the following query parameters:
   * `code`: intermediate authorization code, which must then be redeemed for the access token
   * `state`: the `state` request parameter as provided by the relying party
-3. The relying party redeems the authorization code for an access token by making a POST request *in background* (not in browser navigation) to `https://centralarchives.org/oauth/token`, with the following form parameters:
+3. The relying party redeems the authorization code for an access token by making a POST request *in background* (not in browser navigation) to `https://centralarchives.org/oauth/token`, with the following form parameters. If the app is configured as server-side, this request must additionally be authenticated with HTTP Basic authentication with its client ID as the username and its client secret as the password.
   * `grant_type`: `authorization_code`
   * `code`: authorization code received from the authorization endpoint
   * `redirect_uri`: redirect URI (must be identical to the redirect URI in the authorization request)
