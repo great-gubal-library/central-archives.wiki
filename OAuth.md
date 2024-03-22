@@ -21,7 +21,7 @@ PKCE is required for all flows.
 ## Requestable scopes
 
 
-### Core
+### Core OAuth
 
 * `refresh`: refresh token
 
