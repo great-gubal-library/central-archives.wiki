@@ -56,7 +56,7 @@ When configuring an app, the app owner must select one of these types:
   * `code_challenge`: PKCE code challenge
   * `code_challenge_method`: PKCE code challenge method; must be `S256` or `plain`
   * `redirect_uri`: valid redirect URI, must match app settings
-2. If user consent is required, the OAuth server then redirects to `https://centralarchives.org/consent` with the same query parameters. This is the consent screen, managed by the Central Archives SPA, which uses the undocumented internal API and the browser access token to grant consent. This is a *non-contractual implementation detail*. The user can grant all requested scopes, some, or none. The consent screen then redirects back to the OAuth server.
+2. If user consent is required, the OAuth server then redirects to `https://centralarchives.org/consent` with unspecified query parameters. This is the consent screen, managed by the Central Archives SPA, which uses the undocumented internal API and the browser access token to grant consent. This is a *non-contractual implementation detail*. The user can grant all requested scopes, some, or none. The consent screen then redirects back to the OAuth server.
 * If user consent is not required, the OAuth authorization request is processed immediately.
 * If the authorization request is granted for at least one scope, the OAuth server redirects to `redirect_uri` with the following query parameters:
   * `code`: intermediate authorization code, which must then be redeemed for the access token
