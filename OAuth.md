@@ -150,7 +150,7 @@ The refresh token itself never expires. However, it can be effectively invalidat
 
 ## Token format
 
-Both access tokens and refresh tokens are JWTs.
+Both access tokens and refresh tokens are JWTs. This is a *non-contractual implementation detail*, as are the values of the JWT claims.
 
 * `sub`: User ID
 * `iat`: Issue timestamp
