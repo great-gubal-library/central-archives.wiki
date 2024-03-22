@@ -28,17 +28,33 @@ PKCE is required for all flows.
 
 ### Identity API
 
-* `character:?.read`: read access to characters at the user's choice (chosen on consent screen)
+* `character:?.read`: read access to one character of the user's choice (chosen on consent screen)
 * `character:<lodestone_id>.read`: read access to the character with the given Lodestone ID
 * `character:all.read`: read access to *all* characters on the user account
 * `user.read`: read access to basic user information
 * `user:email.read`: read access to user email
+
 
 ### Archives API
 
 * `rpp`: write access to roleplay profiles by character name + world
 
 The consent screen allows the user to grant only some requested scopes. App permissions are stored server-side, and the user is free to revoke any of them at any point, so an access token with the right scopes is not by itself a guarantee that the request will succeed, as the app's access to the scope may have been revoked by the user since the token was issued.
+
+The *actual* permissions granted to an access token at API request time are an *intersection* of:
+* the scopes assigned to the token itself
+* the user's ACL for the app
+* the user's own permissions (i.e. a token cannot be used to access resources the user can't access)
+
+
+## Wildcard scopes
+
+Wildcard scopes like `character:?.read` can be requested, but will never be returned as granted scopes. If a wildcard scope is requested and the request is granted, the grant will include a specific scope.
+
+Example:
+* An app requests the `character:?.read` scope to get access to data for *one* of the user's characters of their choice
+* The user is shown a consent screen and chooses [Vielle Janlenoux (Omega)](https://eu.finalfantasyxiv.com/lodestone/character/37681922/)
+* The returned access token has the `character:37681922.read` scope instead
 
 
 ## App types
