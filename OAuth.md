@@ -20,16 +20,21 @@ PKCE is required for all flows.
 
 ## Requestable scopes
 
-### Authorization system
+
+### Core
+
+* `refresh`: refresh token
+
+
+### Identity API
 
 * `characters.read`: read access to characters at the user's choice (chosen on consent screen)
 * `characters:<lodestone_id>.read`: read access to the character with the given Lodestone ID
 * `characters:all.read`: read access to *all* characters on the user account
 * `user.read`: read access to basic user information
 * `user:email.read`: read access to user email
-* `refresh`: refresh token
 
-### Archives access
+### Archives API
 
 * `rpp`: write access to roleplay profiles by character name + world
 
