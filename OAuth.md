@@ -28,9 +28,9 @@ PKCE is required for all flows.
 
 ### Identity API
 
-* `characters.read`: read access to characters at the user's choice (chosen on consent screen)
-* `characters:<lodestone_id>.read`: read access to the character with the given Lodestone ID
-* `characters:all.read`: read access to *all* characters on the user account
+* `character:?.read`: read access to characters at the user's choice (chosen on consent screen)
+* `character:<lodestone_id>.read`: read access to the character with the given Lodestone ID
+* `character:all.read`: read access to *all* characters on the user account
 * `user.read`: read access to basic user information
 * `user:email.read`: read access to user email
 
