@@ -48,7 +48,7 @@ When configuring an app, the app owner must select one of these types:
 
 ## Authorization code flow
 
-1. The relying party navigates to `https://centralarchives.org/oauth/authorize` with the following query parameters, all required:
+1. While waiting for user authorization, the relying party navigates to `https://centralarchives.org/oauth/authorize` with the following query parameters, all required:
   * `request_type`: `code`
   * `client_id`: app client ID
   * `scope`: requested token scopes, separated by space
