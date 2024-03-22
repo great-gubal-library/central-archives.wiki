@@ -36,12 +36,14 @@ The consent screen allows the user to grant only some requested scopes. App perm
 When configuring an app, the app owner must select one of these types:
 
 * Server-side app
-** A client secret is generated
-** Redirect URI must be `https://<domain>/<path>`; the domain must exist, and the web server must be set up, at the time the app is configured
-* 
-** Intended for websites and server-side apps.
-* `http://localhost/path`; no port must be specified at configuration time, any localhost port is accepted at request time
-** Intended for 
+  * A client secret is generated
+  * Redirect URI is *required* and must be `https://<domain>/<path>`; the domain must exist, and the web server must be set up with a valid TLS certificate, at the time the app is configured
+* Website
+  * No client secret
+  * Redirect URI is *required* and must be `https://<domain>/<path>`; the domain must exist, and the web server must be set up with a valid TLS certificate, at the time the app is configured
+* Desktop or mobile app
+  * No client secret
+  * Redirect URI is *optional* and must be `http://localhost/path` if provided; no port must be specified at configuration time, and any localhost port is accepted at request time
 
 
 ## Authorization code flow
@@ -64,6 +66,86 @@ When configuring an app, the app owner must select one of these types:
   * `code`: authorization code received from the authorization endpoint
   * `redirect_uri`: redirect URI (must be identical to the redirect URI in the authorization request)
   * `code_verifier`: PKCE proof of code challenge
+4. The token endpoint responds with the following JSON response:
+
+```json
+{
+  "access_token": "<access token>",
+  "refresh_token": "<refresh token (if requested, otherwise absent)>",
+  "expires_in": "<seconds>",
+  "scope": "<scopes actually granted, separated by space>"
+}
+```
+
+Depending on user consent, not all requested scopes might be granted, but at least one (other than `refresh`) will be if the request succeeds. The user cannot refuse the `refresh` scope without denying the entire authorization request.
+
+
+## Device flow
+
+The device flow is intended for desktop apps, including Dalamud plugins, that want to poll the server for an access token instead of spinning up their own local web server to listen to redirects.
+
+1. The relying party makes a *background* POST request to `https://centralarchives.org/oauth/device/code` with the following query parameters, all required:
+  * `client_id`: app client ID
+  * `scope`: requested token scopes, separated by space
+  * `code_challenge`: PKCE code challenge
+  * `code_challenge_method`: PKCE code challenge method; must be `S256` or `plain`
+2. The device code endpoint returns a JSON response with the following properties:
+```json
+{
+  "device_code": "<device code>",
+  "user_code": "<user code>",
+  "verification_uri_complete": "https://centralarchives.org/<implementation_defined>",
+  "interval": "<polling interval, in seconds>",
+  "expires_in": "<code expiry, in seconds>"
+}
+```
+4. The relying party opens a browser page at the provided `verification_uri_complete`. While waiting for authorization, it displays `user_code`, asking the user to authorize the request in the browser.
+5. If user consent is required, the OAuth server then redirects to `https://centralarchives.org/consent` with unspecified query parameters. This is the consent screen, managed by the Central Archives SPA, which uses the undocumented internal API and the browser access token to grant consent. This is a *non-contractual implementation detail*. The user can grant all requested scopes, some, or none. The consent screen then redirects back to the OAuth server.
+* If user consent is not required, the OAuth authorization request is processed immediately.
+* If the authorization request is granted for at least one scope, the OAuth server redirects to `redirect_uri` with the following query parameters:
+  * `code`: intermediate authorization code, which must then be redeemed for the access token
+  * `state`: the `state` request parameter as provided by the relying party
+6. The relying party polls `https://centralarchives.org/oauth/token` in background (it SHOULD do so with the server-provided `interval`), with the following form parameters:
+  * `grant_type`: `urn:ietf:params:oauth:grant-type:device_code`
+  * `client_id`: app client ID
+  * `device_code`: server-provided device code
+  * `code_verifier`: PKCE proof of code challenge
+7. The token endpoint responds with the following JSON response:
+
+```json
+{
+  "access_token": "<access token>",
+  "refresh_token": "<refresh token (if requested, otherwise absent)>",
+  "expires_in": "<seconds>",
+  "scope": "<scopes actually granted, separated by space>"
+}
+```
+
+Depending on user consent, not all requested scopes might be granted, but at least one (other than `refresh`) will be if the request succeeds. The user cannot refuse the `refresh` scope without denying the entire authorization request.
+
+
+## Refreshing the access token
+
+Access tokens are short-lived and soon expire. When that happens, if you have a refresh token, you can issue a new access token.
+
+To do so, make a *background* POST request to `https://centralarchives.org/oauth/token` with the following form parameters:
+
+* `grant_type`: `refresh_token`
+* `refresh_token`: `<refresh token>`
+
+If the app is configured as server-side, this request must additionally be authenticated with HTTP Basic authentication with its client ID as the username and its client secret as the password.
+
+Response: `200 OK`
+
+```json
+{
+  "access_token": "<access token>",
+  "expires_in": "<seconds>",
+  "scope": "<scopes actually granted, based on current user ACL>"
+}
+```
+
+The refresh token itself never expires. However, it can be effectively invalidated by the user revoking all permissions from the app, and *all* of the user's access and refresh tokens, including browser tokens, are invalidated when the user presses "Log out on all devices".
 
 
 ## Token format
@@ -80,7 +162,7 @@ Both access tokens and refresh tokens are JWTs.
 **TODO:** Should the OAuth tokens be revocable? Currently, browser access tokens and RPP access tokens, both obtained via password authentication, have no server state and cannot be revoked except via the "Log out on all devices" button, which revokes *all* access tokens issued before now.
 
 
-## API
+## Resource API
 
 There is no public API for character verification and deletion, as it's intended to be the sole responsibility of the Archives themselves via their web UI. If needed, the app can direct the user to the character verification web page: `https://centralarchives.org/verify?lodestoneId=<lodestone_id>`
 
@@ -97,6 +179,8 @@ Optional query parameters:
 * `world`: Filter by world (exact)
 
 These are intended to allow clients to look up a user's character by name alone, without knowing the Lodestone ID.
+
+Response: `200 OK`
 
 ```json
 [
