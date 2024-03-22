@@ -48,7 +48,7 @@ When configuring an app, the app owner must select one of these types:
 
 ## Authorization code flow
 
-1. While waiting for user authorization, the relying party navigates to `https://centralarchives.org/oauth/authorize` with the following query parameters, all required:
+1. The relying party navigates to `https://centralarchives.org/oauth/authorize` with the following query parameters, all required:
   * `request_type`: `code`
   * `client_id`: app client ID
   * `scope`: requested token scopes, separated by space
@@ -105,7 +105,7 @@ The device flow is intended for desktop apps, including Dalamud plugins, that wa
 * If the authorization request is granted for at least one scope, the OAuth server redirects to `redirect_uri` with the following query parameters:
   * `code`: intermediate authorization code, which must then be redeemed for the access token
   * `state`: the `state` request parameter as provided by the relying party
-6. The relying party polls `https://centralarchives.org/oauth/token` in background (it SHOULD do so with the server-provided `interval`), with the following form parameters:
+6. While waiting for user authorization, the relying party polls `https://centralarchives.org/oauth/token` in background (it SHOULD do so with the server-provided `interval`), with the following form parameters:
   * `grant_type`: `urn:ietf:params:oauth:grant-type:device_code`
   * `client_id`: app client ID
   * `device_code`: server-provided device code
