@@ -254,7 +254,7 @@ Response: `200 OK`
 
 `GET https://centralarchives.org/api/v1/rpp/<world>/<name>`
 
-Required scopes: none, unauthenticated
+Required scopes: none (unauthenticated)
 
 Response: `200 OK`
 
