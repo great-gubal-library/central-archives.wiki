@@ -1,4 +1,4 @@
-This is a spec for OAuth support in Central Archives.
+This is a spec for OAuth 2.0 support in Central Archives. It is inspired by, but not identical, to the [XIVAuth draft API spec](https://kazwolfe.notion.site/API-Version-1-d762c7318fc74d349437382b8e255e38). In particular, all user and character management functionality is not part of the public API and is only available via the Archives' own website.
 
 
 ## Supported flows
