@@ -277,9 +277,10 @@ Response: `200 OK`
 
 ```json
 {
-  "id": "5a0a2bdf-83ed-49f5-8671-8fa4834c3bf2"
-  "email": "user@example.com"
-  "mfaEnabled": true
+  "id": "5a0a2bdf-83ed-49f5-8671-8fa4834c3bf2",
+  "email": "user@example.com",
+  "emailVerified": true,
+  "mfaEnabled": true,
   "verifiedCharacters": true
 }
 ```
