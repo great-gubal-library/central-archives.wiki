@@ -192,7 +192,9 @@ Both access tokens and refresh tokens are JWTs. This is a *non-contractual imple
 
 After obtaining an access token, pass it in an `Authorization: Bearer` HTTP header to API requests requiring authentication:
 
-`Authorization: Bearer access_token`
+```
+Authorization: Bearer access_token
+```
 
 
 ## Identity API
