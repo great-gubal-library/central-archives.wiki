@@ -69,7 +69,7 @@ When configuring an app, the app owner must select one of these types:
   * Redirect URI is *required* and must be `https://<domain>/<path>`; the domain must exist, and the web server must be set up with a valid TLS certificate, at the time the app is configured
 * Desktop or mobile app
   * No client secret
-  * Redirect URI is *optional* and must be `http://localhost/path` if provided; no port must be specified at configuration time, and any localhost port is accepted at request time
+  * Redirect URI is *optional* and can have any scheme; if the URL is of the form `http://localhost/path` at configuration time, any port will be accepted at authorization request time
 
 
 ## Authorization code flow
