@@ -40,11 +40,13 @@ The backend is written in Node.js, using [NestJS](https://nestjs.com/) and [Type
 
 ### Authentication
 
-Currently, the only supported authentication scheme is email + password. In the future, I'm planning to add the ability to sign up with Discord, but leave email + password for people (like me) who don't like authenticating exclusively via third-party services.
+Currently, the only supported authentication scheme is email + password (plus one-time password if 2FA is enabled). In the future, I'm planning to add the ability to sign up with Discord, but leave email + password for people (like me) who don't like authenticating exclusively via third-party services.
 
 There are no server sessions. The server issues JWTs, which the client stores in local storage and uses to authenticate requests via the `Authorization: Bearer` header. If we ever want SSR, we'll probably have to switch to cookies instead and add appropriate CSRF protection.
 
-Production is currently configured to expire logins in 30 days.
+Production is currently configured to expire logins after 30 days of inactivity.
+
+For more details, see [Authentication and Authorization](https://github.com/great-gubal-library/central-archives/wiki/Authentication-and-Authorization).
 
 ### Authorization
 
