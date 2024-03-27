@@ -29,6 +29,7 @@ There are currently two authentication endpoints:
 
 They accept a JSON request with the user email, password, and optional OTP (required if 2FA is enabled for the user, ignored otherwise). They return a newly issued access token.
 
+If the email and password are correct, but OTP is not supplied and 2FA is enabled for the user, the server responds with status code 400 and a JSON response with the `message` property set to `OTP_REQUIRED`. 2FA uses the standard [TOTP](https://en.wikipedia.org/wiki/Time-based_one-time_password) algorithm.
 
 ## Token renewal
 
