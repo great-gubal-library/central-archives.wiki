@@ -22,7 +22,7 @@ The user can edit their character's own RP profile. For this, the client MUST pr
 
 The backend is implemented as a REST endpoint and a WebSocket endpoint in the Central Archives monorepo.
 
-[Live RPP API documentation](https://chaosarchives.org/api/rpp/swagger/)
+[Live RPP API documentation](https://centralarchives.org/api/rpp/swagger/)
 
 ### WebSocket connection
 
@@ -30,7 +30,7 @@ Just before querying its first RP profile, the Dalamud plugin opens a WebSocket 
 - The server sends a session token via this connection when it is opened.
 - Whenever an RP profile is requested with this session token via API GET (see below), the server considers the client subscribed to changes to this profile, and notifies the client over the WebSocket connection if it changes. The client is then unsubscribed and must query the API again to get the updated version of the character profile (and to resubscribe for updates).
 
-The live [Socket.io](https://socket.io) endpoint is `wss://chaosarchives.org/updates`.
+The live [Socket.io](https://socket.io) endpoint is `wss://centralarchives.org/updates`.
 
 When a client first connects, the Socket.io server sends a JSON message:
 
